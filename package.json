@@ -1,0 +1,22 @@
+{
+  "name": "laboratorio2",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test:newman": "npx newman run T2NewTest.postman_collection.json -e DevTarea2.postman_environment.json",
+    "test:headed": "npx playwright test --headed",
+    "test:ui": "npx playwright test tests/ui.spec.js",
+    "test:api": "npx playwright test tests/api.spec.js",
+    "show-report": "npx playwright show-report"
+},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "install": "^0.13.0",
+    "npx": "^10.2.2",
+    "playwright": "^1.57.0"
+  }
+}
