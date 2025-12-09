@@ -1,37 +1,51 @@
 name: CI tests
+
 on:
   push:
-    branches: ["master"]
+    branches: ["main"]
   pull_request:
-    branches: ["master"]
+    branches: ["main"]
+
 jobs:
   test:
     runs-on: ubuntu-latest
-  steps:
-    - name: Checkout repo
-      uses: actions/checkout@v4
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
 
       - name: Setup Node
-      uses: actions/setup-node@v4
-      with:
-        node-version: 18
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
       - name: Install dependencies
         run: npm install
 
       - name: Install Newman
-         run: npm install -g newman
+        run: npm install -g newman
 
       - name: Run Postman tests
-          run: newman run T2NewTest.postman_collection.json -e DevTarea2.postman_environment.json
+        run: |
+          newman run Postman/T2NewTest.postman_collection.json \
+            -e Postman/DevTarea2.postman_environment.json \
+            --reporters cli,json \
+            --reporter-json-export newman-report.json
 
       - name: Install Playwright Browsers
-          run: npx playwright install --with-deps
+        run: npx playwright install --with-deps
 
       - name: Run Playwright tests
-          run: npx playwright test
+        run: npx playwright test
 
       - name: Upload Playwright Report
-          uses: actions/upload-artifact@v4
-          with:
-            name: playwright-report
-            path: playwright-report/
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+
+      - name: Upload Newman Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-report
+          path: newman-report.json
